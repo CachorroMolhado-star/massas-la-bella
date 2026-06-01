@@ -1,3 +1,16 @@
+// Força voltar ao topo ao recarregar
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+window.onbeforeunload = function () {
+    window.scrollTo(0, 0);
+};
+window.scrollTo(0, 0);
+
+// Bloqueia o scroll IMEDIATAMENTE enquanto o loader estiver ativo (suporte a iOS tbm)
+document.documentElement.style.overflow = 'hidden';
+document.body.style.overflow = 'hidden';
+
 window.addEventListener("load", () => {
     // Registra os plugins do GSAP
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -9,8 +22,6 @@ window.addEventListener("load", () => {
     // --- PRELOADER ANIMATION ---
     const preloader = document.querySelector('.preloader');
     if (preloader) {
-        // Travar o scroll durante o preloader
-        document.body.style.overflow = 'hidden';
 
         // Preparar texto para animação letra por letra sem quebrar palavras no meio
         const textEl = document.querySelector('.preloader-text');
@@ -61,6 +72,7 @@ window.addEventListener("load", () => {
                 ease: "power2.inOut",
                 delay: 0.4,
                 onComplete: () => {
+                    document.documentElement.style.overflow = '';
                     document.body.style.overflow = '';
                     preloader.style.display = 'none';
                 }
@@ -143,7 +155,7 @@ window.addEventListener("load", () => {
                 duration: 1.2,
                 delay: 0.3,
                 ease: "power2.out",
-                scrollTrigger: { trigger: path.closest('.section-bg-wave'), start: "top 75%", toggleActions: "play none none reverse" }
+                scrollTrigger: { trigger: path.closest('svg'), start: "top 75%", toggleActions: "play none none reverse" }
             });
         });
 
@@ -171,17 +183,7 @@ window.addEventListener("load", () => {
             );
         });
 
-        // 2. Cards na Home
-        const productsGrids = document.querySelectorAll('.products-grid');
-        productsGrids.forEach(grid => {
-            const items = grid.querySelectorAll('.product-card');
-            const images = grid.querySelectorAll('.product-card img');
-            if (items.length > 0) {
-                const tl = gsap.timeline({ scrollTrigger: { trigger: grid, start: "top 85%", toggleActions: "play none none reverse" }, delay: 0.2 });
-                tl.fromTo(items, { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power2.out", force3D: true });
-                tl.fromTo(images, { scale: 0.4 }, { scale: 1, duration: 1.3, ease: "elastic.out(1, 0.75)", overwrite: "auto", force3D: true, onComplete: () => gsap.set(images, { clearProps: "scale" }) }, "<");
-            }
-        });
+
 
         // 3. Itens no Catálogo
         const catalogItemsForScroll = document.querySelectorAll('.catalog-item');
@@ -244,7 +246,7 @@ window.addEventListener("load", () => {
                 duration: 1.2,
                 delay: 0, // Sem delay na minhoca mobile
                 ease: "power2.out",
-                scrollTrigger: { trigger: path.closest('.section-bg-wave'), start: "top 80%", toggleActions: "play none none reverse" }
+                scrollTrigger: { trigger: path.closest('svg'), start: "top 80%", toggleActions: "play none none reverse" }
             });
         });
 
@@ -272,24 +274,17 @@ window.addEventListener("load", () => {
             );
         });
 
-        // 2. Cards na Home
-        const productsGrids = document.querySelectorAll('.products-grid');
-        productsGrids.forEach(grid => {
-            const items = grid.querySelectorAll('.product-card');
-            const images = grid.querySelectorAll('.product-card img');
-            if (items.length > 0) {
-                const tl = gsap.timeline({ scrollTrigger: { trigger: grid, start: "top 85%", toggleActions: "play none none reverse" }, delay: 0.5 });
-                tl.fromTo(items, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out", force3D: true });
-                tl.fromTo(images, { scale: 0.8 }, { scale: 1, duration: 0.8, ease: "power2.out", overwrite: "auto", force3D: true, onComplete: () => gsap.set(images, { clearProps: "scale" }) }, "<");
-            }
-        });
 
-        // 3. Itens no Catálogo
-        const catalogItemsForScroll = document.querySelectorAll('.catalog-item');
-        catalogItemsForScroll.forEach(item => {
-            gsap.fromTo(item, { scale: 0.9, opacity: 0, y: 15 },
-                { scrollTrigger: { trigger: item, start: "top 80%", toggleActions: "play reverse play reverse" }, scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "power2.out", overwrite: "auto", onComplete: () => gsap.set(item, { clearProps: "scale,y" }) }
-            );
+
+        // 3. Itens no Catálogo (Batched para mobile)
+        gsap.set('.catalog-item', { scale: 0.9, opacity: 0, y: 15 });
+        ScrollTrigger.batch('.catalog-item', {
+            start: "top 85%",
+            interval: 0.1, // Agrupa os que entrarem na tela em uma janela de 0.1s
+            onEnter: batch => gsap.to(batch, { scale: 1, opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out", overwrite: "auto", onComplete: () => gsap.set(batch, { clearProps: "scale,y" }) }),
+            onLeave: batch => gsap.set(batch, { scale: 0.9, opacity: 0, y: 15, overwrite: "auto" }),
+            onEnterBack: batch => gsap.to(batch, { scale: 1, opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out", overwrite: "auto", onComplete: () => gsap.set(batch, { clearProps: "scale,y" }) }),
+            onLeaveBack: batch => gsap.set(batch, { scale: 0.9, opacity: 0, y: 15, overwrite: "auto" })
         });
 
         // 3b. Cards de Blog e Planos

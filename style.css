@@ -16,7 +16,8 @@
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     background-color: var(--bg-creme);
     font-family: 'Inter', sans-serif;
     color: var(--text-dark);
@@ -258,7 +259,7 @@ h6 {
 }
 
 .hero-title-inner .subtitle-cursive {
-    color: var(--text-dark);
+    color: #555555; /* Versão mais clara que var(--text-dark) */
 }
 
 .hero-title-box h1 {
@@ -1342,9 +1343,16 @@ h6 {
 
 @media (max-width: 768px) {
 
+    .main-header {
+        height: 80px;
+    }
+
+    .logo img {
+        height: 45px;
+    }
+
     /* === BACKGROUND DE ONDAS SUAVES MOBILE === */
     .problem-section {
-        background-image: url('img/bg-produtos-mobile.svg');
         margin-top: -10px !important;
         /* Sobe um pouco para cobrir a linha branca de transição */
         padding: 90px 20px 80px !important;
@@ -1353,7 +1361,6 @@ h6 {
     }
 
     .products-section {
-        background-image: url('img/bg-produtos-mobile.svg');
         padding: 110px 15px 70px !important;
         min-height: auto !important;
     }
@@ -1408,11 +1415,11 @@ h6 {
     .main-nav {
         position: fixed;
         top: 0;
-        right: -100%;
+        right: 0;
+        transform: translateX(100%);
         width: 80%;
         height: 100vh;
         background-color: var(--bg-creme);
-        background-image: url('img/bg-menu-mobile.svg');
         /* Reutiliza background de ondas */
         background-size: cover;
         background-position: center;
@@ -1422,18 +1429,21 @@ h6 {
         justify-content: center;
         align-items: center;
         gap: 25px;
-        transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        will-change: transform;
         z-index: 1000;
         padding: 40px;
     }
 
     .main-nav.active {
-        right: 0;
+        transform: translateX(0);
     }
 
     .main-nav a {
         font-size: 20px;
         margin: 0;
+        text-align: center;
+        width: 100%;
     }
 
     .btn-mobile-only {
@@ -1724,7 +1734,6 @@ h6 {
 
     /* === CTA STORE MOBILE === */
     .cta-store-section {
-        background-image: url('img/bg-cta-mobile.svg') !important;
         padding: 90px 20px !important;
         margin: -40px 0 !important;
         /* Mantém a sobreposição harmônica de ondas */

@@ -35,6 +35,12 @@
     z-index: 2;
 }
 
+.products-hero-content .subtitle-cursive {
+    color: #555555; /* Versão mais clara que var(--text-dark) para dar contraste na onda do hero */
+    margin-bottom: 5px;
+    display: block;
+}
+
 .products-hero-content h1 {
     font-size: 64px;
     color: var(--text-dark);
@@ -74,16 +80,13 @@
 .catalog-item {
     display: flex;
     align-items: center;
-    background-image: url('img/bg-produtos.svg');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
     background-color: transparent;
     padding: 60px 60px;
     /* Padding extra para as ondas não cortarem o conteúdo em nenhum lado */
     gap: 40px;
     will-change: transform, opacity;
     backface-visibility: hidden;
+    position: relative;
 }
 
 /* Alternar lado nos itens pares */
@@ -115,6 +118,8 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
+    position: relative;
+    z-index: 2;
 }
 
 .catalog-item-content h3 {
@@ -144,7 +149,6 @@
         padding: 50px 20px;
         gap: 20px;
         text-align: center;
-        background-image: url('img/bg-produtos-mobile.svg');
     }
 
     .catalog-item-content {
@@ -177,13 +181,45 @@
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    .catalog-item {
+        flex-direction: row !important;
+        padding: 30px 15px;
+        gap: 15px;
+        align-items: center;
+        text-align: left;
+    }
+
+    .catalog-item-content {
+        align-items: flex-start;
+        text-align: left;
+    }
+
     .catalog-item-img {
-        height: 200px;
+        flex: 0 0 110px;
+        height: 110px;
+        border-radius: 8px !important;
     }
 
     .catalog-item-content h3 {
-        font-size: 26px;
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .catalog-item-content p {
+        font-size: 12px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+        /* Oculta texto longo no mobile para caber mais cards */
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .catalog-item-content .btn-comprar {
+        font-size: 12px;
+        padding: 6px 14px;
     }
 }
 
@@ -194,4 +230,33 @@ img,
 .catalog-item-img {
     border-radius: 0 !important;
     box-shadow: none !important;
+}
+
+/* =================================================
+   INLINE SVG WAVE STYLES FOR CARDS
+   ================================================= */
+.card-bg-wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: 8px; /* Optional border radius for the whole card */
+}
+
+.card-bg-wave svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.desk-card-svg { display: block; }
+.mob-card-svg { display: none; }
+
+@media (max-width: 900px) {
+    .desk-card-svg { display: none; }
+    .mob-card-svg { display: block; }
 }
