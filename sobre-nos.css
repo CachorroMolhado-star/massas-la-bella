@@ -37,7 +37,7 @@
 }
 
 .story-origin-layout> :nth-child(1) {
-    width: 10%;
+    width: 30%;
 }
 
 .story-origin-layout> :nth-child(2) {
@@ -45,7 +45,7 @@
 }
 
 .story-origin-layout> :nth-child(3) {
-    width: 40%;
+    width: 30%;
 }
 
 /* === CENTRO: Conteúdo === */
@@ -81,6 +81,15 @@
     padding: 0;
     text-align: left;
     /* Texto alinhado à esquerda dentro da coluna central */
+}
+
+/* Modificadores para remover sombra e corte da imagem na primeira seção */
+.story-origin .story-img {
+    box-shadow: none;
+}
+
+.story-origin .story-img img {
+    object-fit: contain;
 }
 
 /* ================================================

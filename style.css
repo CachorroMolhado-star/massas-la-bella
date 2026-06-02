@@ -261,7 +261,8 @@ h6 {
 }
 
 .hero-title-inner .subtitle-cursive {
-    color: #555555; /* Versão mais clara que var(--text-dark) */
+    color: #555555;
+    /* Versão mais clara que var(--text-dark) */
 }
 
 .hero-title-box h1 {
