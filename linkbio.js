@@ -163,10 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 950);
 });
 
-/**
- * Intercepta o clique natural, impede temporariamente a navegação,
- * roda a animação e redireciona após o atraso (delayMs).
- */
 function setupLinkClickAnimation(idElement, animationCallback, delayMs) {
     const link = document.getElementById(idElement);
     if (!link) return;
@@ -184,8 +180,11 @@ function setupLinkClickAnimation(idElement, animationCallback, delayMs) {
         setTimeout(() => {
             // Em caso real com URL
             if (targetUrl && targetUrl !== "#") {
-                if (isBlank) window.open(targetUrl, "_blank");
-                else window.location.href = targetUrl;
+                if (isBlank) {
+                    window.open(targetUrl, "_blank");
+                } else {
+                    window.location.href = targetUrl;
+                }
             }
             
             // Remove as classes p/ simulação na view local funcionar multiplas vezes

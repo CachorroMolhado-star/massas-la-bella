@@ -57,12 +57,10 @@ window.addEventListener("load", () => {
         }
 
         const preloaderTimeline = gsap.timeline();
-        preloaderTimeline.fromTo(".preloader-logo",
-            { opacity: 0, scale: 0.5 },
+        preloaderTimeline.to(".preloader-logo",
             { opacity: 1, scale: 1, duration: 0.8, ease: "elastic.out(1, 0.4)" }
         )
-            .fromTo(".preloader-char",
-                { opacity: 0, y: 10 },
+            .to(".preloader-char",
                 { opacity: 1, y: 0, duration: 0.3, stagger: 0.02, ease: "back.out(1.7)" },
                 "-=0.5"
             )

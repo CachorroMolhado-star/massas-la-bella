@@ -78,6 +78,7 @@ h6 {
     max-width: 250px;
     height: auto;
     opacity: 0;
+    transform: scale(0.5);
 }
 
 .preloader-text-container {
@@ -96,6 +97,7 @@ h6 {
 .preloader-char {
     display: inline-block;
     opacity: 0;
+    transform: translateY(10px);
 }
 
 /* Header */
