@@ -11,7 +11,15 @@ window.scrollTo(0, 0);
 document.documentElement.style.overflow = 'hidden';
 document.body.style.overflow = 'hidden';
 
+let isPageLoaded = false;
 window.addEventListener("load", () => {
+    isPageLoaded = true;
+    if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
     // Registra os plugins do GSAP
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +34,7 @@ window.addEventListener("load", () => {
         // Preparar texto para animação letra por letra sem quebrar palavras no meio
         const textEl = document.querySelector('.preloader-text');
         if (textEl) {
+            textEl.style.opacity = '1';
             const text = textEl.textContent;
             textEl.innerHTML = '';
             const words = text.split(' ');
@@ -64,15 +73,27 @@ window.addEventListener("load", () => {
                 { opacity: 1, y: 0, duration: 0.3, stagger: 0.02, ease: "back.out(1.7)" },
                 "-=0.5"
             )
-            .to(".preloader", {
-                yPercent: -100,
-                duration: 0.6,
-                ease: "power2.inOut",
-                delay: 0.4,
-                onComplete: () => {
-                    document.documentElement.style.overflow = '';
-                    document.body.style.overflow = '';
-                    preloader.style.display = 'none';
+            .add(() => {
+                const hidePreloader = () => {
+                    gsap.to(".preloader", {
+                        yPercent: -100,
+                        duration: 0.6,
+                        ease: "power2.inOut",
+                        onComplete: () => {
+                            document.documentElement.style.overflow = '';
+                            document.body.style.overflow = '';
+                            preloader.style.display = 'none';
+                            ScrollTrigger.refresh();
+                        }
+                    });
+                };
+
+                if (isPageLoaded) {
+                    gsap.delayedCall(0.4, hidePreloader);
+                } else {
+                    window.addEventListener("load", () => {
+                        gsap.delayedCall(0.4, hidePreloader);
+                    });
                 }
             });
     }

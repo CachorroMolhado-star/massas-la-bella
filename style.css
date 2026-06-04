@@ -92,6 +92,7 @@ h6 {
     color: var(--gold);
     margin: 0;
     text-align: center;
+    opacity: 0;
 }
 
 .preloader-char {
